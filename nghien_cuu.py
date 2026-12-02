@@ -2,14 +2,21 @@ import platform
 import sys
 import tracemalloc
 
-from ton_kho import inventory_summary
+from ton_kho import inventory_summary, is_valid
+
+
+def summary_with_list(products):
+    valid_products = [product for product in products if is_valid(product)]
+    summary = inventory_summary(valid_products)
+    summary["skipped"] = len(products) - len(valid_products)
+    return summary
 
 
 def stock_values(products):
     return (
         product["price"] * product["stock"]
         for product in products
-        if type(product["price"]) is int and product["price"] > 0 and product["stock"] > 0
+        if is_valid(product) and product["stock"] > 0
     )
 
 
@@ -33,7 +40,11 @@ def measure_peak(function, products):
 
 if __name__ == "__main__":
     products = [
-        {"code": f"SP{i:06d}", "price": 99_000 + i % 1_000, "stock": i % 20 - 2}
+        {
+            "code": f"SP{i:06d}",
+            "price": 0 if i % 10 == 0 else 99_000 + i % 1_000,
+            "stock": i % 20 - 2,
+        }
         for i in range(200_000)
     ]
 
@@ -42,15 +53,13 @@ if __name__ == "__main__":
 
     list_total, list_peak = measure_peak(total_with_list, products)
     generator_total, generator_peak = measure_peak(total_with_generator, products)
-    assert list_total == generator_total
+    summary, summary_peak = measure_peak(inventory_summary, products)
+    filtered_summary, filtered_peak = measure_peak(summary_with_list, products)
+    assert summary == filtered_summary
+    assert list_total == generator_total == summary["stock_value"]
 
-    print(f"List trung gian: {list_peak:,} byte")
-    print(f"Biểu thức sinh: {generator_peak:,} byte")
-
-    try:
-        summary, summary_peak = measure_peak(inventory_summary, products)
-    except NotImplementedError:
-        print("Chưa đo được inventory_summary: cần hoàn thành hàm trước.")
-    else:
-        assert summary["stock_value"] == list_total
-        print(f"inventory_summary: {summary_peak:,} byte")
+    print(f"inventory_summary: {summary_peak:,} byte")
+    print(f"Tóm tắt qua list sản phẩm hợp lệ: {filtered_peak:,} byte")
+    print(f"Tính giá trị tồn kho qua list trung gian: {list_peak:,} byte")
+    print(f"Tính giá trị tồn kho qua biểu thức sinh: {generator_peak:,} byte")
+    print(f"Giá trị tồn kho chung: {list_total:,} đồng")
