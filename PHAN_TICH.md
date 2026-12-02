@@ -83,5 +83,3 @@ Nguồn đã đọc:
 
 1. [Python tracemalloc](https://docs.python.org/3.12/library/tracemalloc.html#tracemalloc.get_traced_memory)
 2. [Python sys.getsizeof](https://docs.python.org/3.12/library/sys.html#sys.getsizeof)
-
-*Bản tham khảo có hỗ trợ AI. Đề yêu cầu tự làm phần mã và phân tích chính theo mức AI-0.*
