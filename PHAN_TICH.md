@@ -42,4 +42,4 @@ Nguồn đã đọc:
 1. [Python tracemalloc](https://docs.python.org/3.12/library/tracemalloc.html#tracemalloc.get_traced_memory)
 2. [Python sys.getsizeof](https://docs.python.org/3.12/library/sys.html#sys.getsizeof)
 
-Script đo bộ nhớ có hỗ trợ AI trong phạm vi nghiên cứu AI-1. Hai cách list và biểu thức sinh đo cùng phép tính giá trị tồn kho. Dòng `inventory_summary` đo cả bản tóm tắt và chỉ có kết quả sau khi hoàn thành hàm. Chạy `python nghien_cuu.py` để tự kiểm chứng và điền bảng.
+Hai cách list và biểu thức sinh đo cùng phép tính giá trị tồn kho. Dòng `inventory_summary` đo cả bản tóm tắt và chỉ có kết quả sau khi hoàn thành hàm. Chạy `python nghien_cuu.py` để tự kiểm chứng và điền bảng.
